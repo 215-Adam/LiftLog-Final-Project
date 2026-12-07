@@ -2,3 +2,5 @@
 *.sh text eol=lf
 *.csv text eol=lf
 tests/*.txt text eol=lf
+tests/edge_cases.csv -text
+tests/edge_valid_only.csv -text

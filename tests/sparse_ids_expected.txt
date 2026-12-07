@@ -1,0 +1,5 @@
+user 1: total_volume=500.0 best_week=1 week_volume=500.0
+  Squat: e1rm=116.67 pr=100.0 volume=500.0 sets=1
+user 2147483647: total_volume=751.5 best_week=2 week_volume=751.5
+  Bench Press: e1rm=155.00 pr=150.0 volume=150.0 sets=1
+  Squat: e1rm=220.55 pr=200.5 volume=601.5 sets=1

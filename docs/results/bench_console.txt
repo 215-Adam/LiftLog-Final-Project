@@ -1,0 +1,69 @@
+Building (gcc -Wall):
+  baseline_O0: gcc -O0 -Wall baseline.c
+  baseline_O2: gcc -O2 -Wall baseline.c
+  baseline_O3: gcc -O3 -Wall baseline.c
+  mvp_O2: gcc -O2 -Wall experiments/optimized_mvp.c
+  optimized_O0: gcc -O0 -Wall optimized.c
+  optimized_O2: gcc -O2 -Wall optimized.c
+  optimized_O3: gcc -O3 -Wall optimized.c
+  optimized_O3native: gcc -O3 -march=native -Wall optimized.c
+
+== 100000 sets ==
+  baseline_O0          total     298.09 ms   (load    163.51  process     84.40)  identical=yes
+  baseline_O2          total     288.86 ms   (load    175.36  process     75.56)  identical=yes
+  baseline_O3          total     353.00 ms   (load    233.03  process     81.39)  identical=yes
+  mvp_O2               total     209.49 ms   (load    193.43  process     13.12)  identical=yes
+  optimized_O0         total     105.11 ms   (load     53.34  process     43.52)  identical=yes
+  optimized_O2         total      32.86 ms   (load     14.66  process     18.05)  identical=yes
+  optimized_O3         total      29.91 ms   (load     12.47  process     16.89)  identical=yes
+  optimized_O3native   total      30.95 ms   (load     12.47  process     17.78)  identical=yes
+
+== 500000 sets ==
+  baseline_O0          total    1786.11 ms   (load    817.02  process    814.97)  identical=yes
+  baseline_O2          total    2592.37 ms   (load   1704.75  process    739.17)  identical=yes
+  baseline_O3          total    1550.89 ms   (load    705.34  process    684.05)  identical=yes
+  mvp_O2               total     647.63 ms   (load    611.54  process     24.42)  identical=yes
+  optimized_O0         total     198.29 ms   (load    146.03  process     52.17)  identical=yes
+  optimized_O2         total      89.75 ms   (load     58.74  process     26.91)  identical=yes
+  optimized_O3         total      86.59 ms   (load     58.23  process     27.03)  identical=yes
+  optimized_O3native   total      96.58 ms   (load     59.69  process     34.91)  identical=yes
+
+== 1000000 sets ==
+  baseline_O0          total    4499.88 ms   (load   2629.80  process   1732.21)  identical=yes
+  baseline_O2          total    3320.55 ms   (load   1643.59  process   1596.94)  identical=yes
+  baseline_O3          total    2934.25 ms   (load   1457.01  process   1315.38)  identical=yes
+  mvp_O2               total    1216.50 ms   (load   1162.30  process     47.23)  identical=yes
+  optimized_O0         total     479.81 ms   (load    383.07  process    102.29)  identical=yes
+  optimized_O2         total     258.95 ms   (load    198.67  process     59.11)  identical=yes
+  optimized_O3         total     182.34 ms   (load    135.90  process     46.41)  identical=yes
+  optimized_O3native   total     148.88 ms   (load    106.89  process     38.86)  identical=yes
+
+== 2500000 sets ==
+  baseline_O0          total    7926.49 ms   (load   3370.96  process   4251.78)  identical=yes
+  baseline_O2          total   10631.40 ms   (load   5940.42  process   4316.53)  identical=yes
+  baseline_O3          total    7010.34 ms   (load   3259.56  process   3233.88)  identical=yes
+  mvp_O2               total    3346.14 ms   (load   3198.37  process     68.93)  identical=yes
+  optimized_O0         total     848.31 ms   (load    692.72  process    150.32)  identical=yes
+  optimized_O2         total     349.02 ms   (load    278.90  process     63.82)  identical=yes
+  optimized_O3         total     356.49 ms   (load    277.60  process     71.46)  identical=yes
+  optimized_O3native   total     338.93 ms   (load    261.27  process     66.06)  identical=yes
+
+== 5000000 sets ==
+  baseline_O0          total   16503.54 ms   (load   7699.17  process   7746.12)  identical=yes
+  baseline_O2          total   14504.96 ms   (load   7283.45  process   7252.47)  identical=yes
+  baseline_O3          total   16101.80 ms   (load   7138.13  process   7806.68)  identical=yes
+  mvp_O2               total    6968.54 ms   (load   6775.89  process    181.31)  identical=yes
+  optimized_O0         total    2602.61 ms   (load   2286.67  process    307.39)  identical=yes
+  optimized_O2         total     662.79 ms   (load    538.21  process     98.57)  identical=yes
+  optimized_O3         total     633.60 ms   (load    518.91  process    102.25)  identical=yes
+  optimized_O3native   total     660.34 ms   (load    538.53  process    105.17)  identical=yes
+
+Speedup of optimized_O2 over baseline_O2 (median total time):
+Sets       |  Baseline ms | Optimized ms |  Speedup
+100000     |       288.86 |        32.86 |     8.8x
+500000     |      2592.37 |        89.75 |    28.9x
+1000000    |      3320.55 |       258.95 |    12.8x
+2500000    |     10631.40 |       349.02 |    30.5x
+5000000    |     14504.96 |       662.79 |    21.9x
+
+Full results: results/bench.csv

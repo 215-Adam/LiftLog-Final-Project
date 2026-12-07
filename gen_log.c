@@ -10,6 +10,9 @@
  * app export). Weights are always multiples of 2.5 lb (real plate math), and
  * the output is fully deterministic for a given seed.
  */
+#if !defined(_WIN32) && !defined(_POSIX_C_SOURCE)
+#define _POSIX_C_SOURCE 200809L /* clock_gettime under -std=c11 */
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>

@@ -48,8 +48,8 @@ optimized
 gen_log
 
 # Generated benchmark data (multi-hundred-MB logs) and run outputs
-data/
-results/
+/data/
+/results/
 
 # Local benchmark logs
 bench_*.log
@@ -57,3 +57,6 @@ phases_*.txt
 
 # Analysis document is submitted separately
 *.docx
+
+# Benchmark binaries
+bin/
